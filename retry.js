@@ -1,7 +1,25 @@
-function primitivemultiply(a, b) {
-  if (a < 0 || b < 0) {
-    throw new Error("Both numbers must be non-negative");
+class MultiplicatorUnitFailure extends Error {}
+
+function primitiveMultiply(a, b) {
+  if (Math.random() < 0.2) {
+    return a * b;
+  } else {
+    throw new MultiplicatorUnitFailure("klunk");
   }
-  return a * b;
 }
-console.log(primitivemultiply(8, 8));
+
+function reliableMultiply(a, b) {
+  let attempts = 0;
+  while (attempts < 3) {
+    try {
+      return primitiveMultiply(a, b);
+    } catch (e) {
+      if (!(e instanceof MultiplicatorUnitFailure)) {
+        throw e;
+      }
+      attempts++;
+    }
+  }
+  throw new Error("Failed to multiply after 3 attempts");
+}
+console.log(reliableMultiply(8, 8));
