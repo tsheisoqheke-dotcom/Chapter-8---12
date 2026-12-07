@@ -1,4 +1,4 @@
-class MultiplicatorUnitFailure extends Error {}
+export class MultiplicatorUnitFailure extends Error {}
 
 function primitiveMultiply(a, b) {
   if (Math.random() < 0.2) {
@@ -8,18 +8,14 @@ function primitiveMultiply(a, b) {
   }
 }
 
-function reliableMultiply(a, b) {
-  let attempts = 0;
-  while (attempts < 3) {
+export function reliableMultiply(a, b, multiply = primitiveMultiply) {
+  for (;;) {
     try {
-      return primitiveMultiply(a, b);
-    } catch (e) {
-      if (!(e instanceof MultiplicatorUnitFailure)) {
-        throw e;
+      return multiply(a, b);
+    } catch (error) {
+      if (!(error instanceof MultiplicatorUnitFailure)) {
+        throw error;
       }
-      attempts++;
     }
   }
-  throw new Error("Failed to multiply after 3 attempts");
 }
-console.log(reliableMultiply(8, 8));

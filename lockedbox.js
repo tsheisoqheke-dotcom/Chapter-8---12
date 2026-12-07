@@ -1,4 +1,4 @@
-const box = new (class {
+export const box = new (class {
   locked = true;
   #content = [];
 
@@ -14,7 +14,7 @@ const box = new (class {
   }
 })();
 
-function withBoxUnlocked(body) {
+export function withBoxUnlocked(body) {
   const locked = box.locked;
   if (locked) box.unlock();
   try {
@@ -23,17 +23,3 @@ function withBoxUnlocked(body) {
     if (locked) box.lock();
   }
 }
-
-withBoxUnlocked(() => {
-  box.content.push("gold piece");
-});
-
-try {
-  withBoxUnlocked(() => {
-    throw new Error("vimba!!");
-  });
-} catch (e) {
-  console.log("Error raised:", e);
-}
-
-console.log(box.locked);

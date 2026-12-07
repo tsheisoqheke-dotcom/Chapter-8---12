@@ -1,0 +1,9 @@
+{
+  "name": "javascript-homework-chapters-8-to-12",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test exercises.test.js"
+  }
+}
